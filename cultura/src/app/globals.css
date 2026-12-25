@@ -3,28 +3,27 @@
 @import "@fontsource-variable/newsreader/wght-italic.css";
 @import "@fontsource-variable/inter";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 :root {
-  --paper: #f8f5ef;
-  --surface: #fffdf9;
-  --ink: #1d1c1a;
-  --muted: #625e57;
-  --line: #e3ddd1;
-  --accent: #6e1f30;
-  --accent-ink: #fdf8f3;
-  --accent-soft: #f2e7e5;
+  --paper: #f4ecdf;
+  --surface: #fffaf0;
+  --ink: #17142b;
+  --muted: #5b5570;
+  --line: #ddd0bb;
+  --accent: #b0341f;
+  --accent-ink: #fff8ee;
+  --accent-soft: #f7ddd0;
   color-scheme: light;
+  --orb-0: #2b3f8f; --orb-1: #8a3b1f; --orb-2: #3f6420; --orb-3: #a3432f; --orb-4: #5b3a7e; --orb-5: #14614f;
 }
 [data-theme="dark"] {
-  --paper: #121419;
-  --surface: #1a1d24;
-  --ink: #ece8e0;
-  --muted: #a7a298;
-  --line: #2e323b;
-  --accent: #d99aa4;
-  --accent-ink: #1b1013;
-  --accent-soft: #2b2028;
+  --paper: #0f0d1c;
+  --surface: #1a1730;
+  --ink: #f1eadc;
+  --muted: #aaa3bf;
+  --line: #322d4f;
+  --accent: #ff9a76;
+  --accent-ink: #220d07;
+  --accent-soft: #3a2230;
   color-scheme: dark;
 }
 
@@ -37,29 +36,70 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
+  --color-night: #15122b;
+  --color-cream: #fbf3e3;
+  --color-gold: #e9b44c;
   --font-serif: "Newsreader Variable", Georgia, serif;
   --font-sans: "Inter Variable", system-ui, sans-serif;
 }
 
 body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.02em; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
+::selection { background: var(--color-gold); color: var(--color-night); }
 
-@utility card { @apply rounded-xl border border-line bg-surface; }
+@utility card { @apply rounded-2xl border border-line bg-surface; }
+
+/* Fond de nuit étoilée des bandeaux. */
+@utility starfield {
+  background-color: var(--color-night);
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 67% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 83% 71%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 38% 84%, #fff 50%, transparent 51%),
+    radial-gradient(ellipse at 85% -10%, rgb(176 52 31 / 0.55), transparent 55%),
+    radial-gradient(ellipse at -10% 110%, rgb(43 63 143 / 0.75), transparent 55%);
+  background-size: 190px 190px, 260px 260px, 230px 230px, 170px 170px, 100% 100%, 100% 100%;
+}
+
+/* Tuile colorée d'une catégorie : la couleur vient de --cat. */
+@utility cat-tile {
+  @apply relative block overflow-hidden rounded-3xl p-6 text-cream transition duration-300;
+  background: linear-gradient(145deg, color-mix(in oklab, var(--cat), white 8%), color-mix(in oklab, var(--cat), black 30%));
+  &:hover { transform: translateY(-4px) rotate(-0.4deg); box-shadow: 0 18px 40px -18px var(--cat); }
+}
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
-  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.18em] text-accent; }
-
-  .card-link { @apply card block p-5 transition hover:-translate-y-0.5 hover:border-accent; }
-  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink transition hover:opacity-90 disabled:cursor-wait disabled:opacity-60; }
-  .btn-ghost { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-line px-5 text-sm font-medium transition hover:border-accent disabled:opacity-60; }
-  .chip { @apply inline-flex items-center rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm transition hover:border-accent; }
-  .field { @apply min-h-11 w-full rounded-lg border border-line bg-surface px-3.5 text-base; }
-  .prose-sheet p { @apply mt-4 font-serif text-[1.15rem] leading-[1.75]; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.2em] text-accent; }
+  .card-link { @apply card block p-5 transition hover:-translate-y-1 hover:border-accent hover:shadow-lg; }
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-accent px-6 text-sm font-bold text-accent-ink transition hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-wait disabled:opacity-60; }
+  .btn-ghost { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border-2 border-line px-5 text-sm font-semibold transition hover:border-accent disabled:opacity-60; }
+  .chip { @apply inline-flex items-center rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium transition hover:-translate-y-0.5 hover:border-accent; }
+  .field { @apply min-h-11 w-full rounded-xl border border-line bg-surface px-3.5 text-base; }
+  .prose-sheet p { @apply mt-4 font-serif text-[1.18rem] leading-[1.75]; }
   .prose-sheet ul { @apply mt-4 list-disc space-y-2 pl-5 marker:text-accent; }
+  .prose-sheet .lede::first-letter { @apply float-left mr-3 mt-1 font-serif text-7xl not-italic leading-[0.8] text-accent; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.spin-slow { animation: spin 90s linear infinite; }
+.spin-reverse { animation: spin 60s linear infinite reverse; }
+.spin-slow-keep { animation: spin 60s linear infinite; }
+.marquee { animation: marquee 70s linear infinite; }
+.marquee:hover, .marquee:focus-within { animation-play-state: paused; }
+.rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* Barre de progression de lecture, là où le navigateur sait la lier au défilement. */
+@supports (animation-timeline: scroll()) {
+  @keyframes grow { from { transform: scaleX(0); } }
+  .reading-bar { position: fixed; inset: 0 0 auto; height: 4px; z-index: 30; background: var(--color-gold); transform-origin: left; animation: grow linear; animation-timeline: scroll(); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .marquee { flex-wrap: wrap; width: auto !important; }
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { catStyle, Glyph } from "@/components/category-art";
 import { GenerationPanel } from "@/components/generation-panel";
 import { SheetActions } from "@/components/sheet-actions";
 import { formatDate, SheetView } from "@/components/sheet-view";
@@ -55,18 +56,25 @@ export default async function TopicPage({ params, searchParams }: Props) {
   const sources = cited.size ? topic.sources.filter((s) => cited.has(s.number)) : topic.sources;
 
   return (
-    <div className="wrap max-w-3xl py-10">
-      <p className="eyebrow">{topic.category ? <Link href={`/categories/${topic.category.slug}`}>{topic.category.name}</Link> : "Culture générale"}</p>
-      <h1 className="mt-2 text-5xl sm:text-6xl">{topic.title}</h1>
+    <>
+    <div aria-hidden className="reading-bar" />
+    <header className="relative overflow-hidden bg-[var(--cat)] pb-10 pt-12 text-cream sm:pt-16" style={catStyle(topic.category?.slug)}>
+      <Glyph slug={topic.category?.slug} className="spin-slow absolute -right-16 -top-16 size-80 opacity-20" />
+      <div className="wrap rise relative max-w-3xl">
+      <p className="eyebrow !text-gold">{topic.category ? <Link href={`/categories/${topic.category.slug}`}>{topic.category.name}</Link> : "Culture générale"}</p>
+      <h1 className="mt-3 text-5xl sm:text-7xl">{topic.title}</h1>
+      </div>
+    </header>
+    <div className="wrap max-w-3xl pb-10">
 
-      <nav aria-label="Niveau de lecture" className="sticky top-0 z-10 -mx-5 mt-6 grid grid-cols-3 gap-2 border-b border-line bg-paper/95 px-5 py-3 backdrop-blur sm:mx-0 sm:px-0">
+      <nav aria-label="Niveau de lecture" className="sticky top-0 z-10 -mx-5 grid grid-cols-3 gap-2 border-b border-line bg-paper/95 px-5 py-3 backdrop-blur sm:mx-0 sm:px-0">
         {LEVELS.map((l) => {
           const existing = topic.sheets.find((s) => s.level === l);
           return (
             <Link key={l} href={`/sujets/${topic.slug}?niveau=${l}`} scroll={false} aria-current={l === level ? "page" : undefined}
-              className={`rounded-lg border px-3 py-2 ${l === level ? "border-accent bg-accent-soft" : "border-line hover:border-accent"}`}>
-              <span className="block font-serif text-lg sm:text-xl">{l} min</span>
-              <span className="block text-xs text-muted">{LEVEL_NAMES[l]}{existing ? "" : " · à générer"}</span>
+              className={`rounded-2xl border-2 px-3 py-2 transition ${l === level ? "border-accent bg-accent text-accent-ink shadow-lg" : "border-line bg-surface hover:-translate-y-0.5 hover:border-accent"}`}>
+              <span className="block font-serif text-2xl italic sm:text-3xl">{l} min</span>
+              <span className="block text-xs opacity-80">{LEVEL_NAMES[l]}{existing ? "" : " · à générer"}</span>
             </Link>
           );
         })}
@@ -86,5 +94,6 @@ export default async function TopicPage({ params, searchParams }: Props) {
         )}
       </div>
     </div>
+    </>
   );
 }

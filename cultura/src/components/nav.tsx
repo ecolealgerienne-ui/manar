@@ -17,7 +17,7 @@ export function Nav({ signedIn }: { signedIn: boolean }) {
         const active = href === "/" ? path === "/" : path.startsWith(href);
         return (
           <Link key={href} href={href} aria-current={active ? "page" : undefined}
-            className={`whitespace-nowrap rounded-full px-3 py-2 text-sm ${active ? "bg-accent-soft font-semibold text-accent" : "text-muted hover:text-ink"}`}>
+            className={`whitespace-nowrap rounded-full px-3 py-2 text-sm ${active ? "bg-ink font-semibold text-paper" : "text-muted hover:text-ink"}`}>
             {label}
           </Link>
         );

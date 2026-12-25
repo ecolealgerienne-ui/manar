@@ -12,8 +12,8 @@ export default async function MySheets() {
   const user = await currentUser();
   if (!user) redirect("/connexion");
   const [saved, progress, history] = await Promise.all([
-    db.savedTopic.findMany({ where: { userId: user.id }, orderBy: { createdAt: "desc" }, include: { topic: true } }),
-    db.topicProgress.findMany({ where: { userId: user.id }, orderBy: { lastViewedAt: "desc" }, include: { topic: true } }),
+    db.savedTopic.findMany({ where: { userId: user.id }, orderBy: { createdAt: "desc" }, include: { topic: { include: { category: true } } } }),
+    db.topicProgress.findMany({ where: { userId: user.id }, orderBy: { lastViewedAt: "desc" }, include: { topic: { include: { category: true } } } }),
     db.searchHistory.findMany({ where: { userId: user.id }, orderBy: { createdAt: "desc" }, take: 30, include: { topic: true } }),
   ]);
   const groups = [
@@ -31,7 +31,7 @@ export default async function MySheets() {
           <h2 className="text-3xl">{title} <span className="text-muted">({topics.length})</span></h2>
           {topics.length === 0
             ? <p className="mt-3 text-muted">{empty}</p>
-            : <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{topics.map((t) => <TopicCard key={t.id} slug={t.slug} title={t.title} summary={t.summary} />)}</div>}
+            : <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{topics.map((t) => <TopicCard key={t.id} slug={t.slug} title={t.title} summary={t.summary} category={t.category?.slug} label={t.category?.name} />)}</div>}
         </section>
       ))}
       <section className="mt-12">

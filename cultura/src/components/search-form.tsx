@@ -29,23 +29,23 @@ function Form({ autoFocus }: { autoFocus?: boolean }) {
 
   return (
     <form onSubmit={submit} role="search" className="w-full text-left">
-      <label htmlFor="explore" className="eyebrow mb-2 block">Explorer avec l&apos;IA</label>
-      <div className="card flex flex-col gap-2 p-2 shadow-sm focus-within:border-accent sm:flex-row">
+      <label htmlFor="explore" className="sr-only">Explorer avec l&apos;IA</label>
+      <div className="card flex flex-col gap-2 p-2 shadow-2xl focus-within:ring-4 focus-within:ring-gold/60 sm:flex-row sm:rounded-full">
         <input id="explore" autoFocus={autoFocus} value={query} onChange={(e) => setQuery(e.target.value)} maxLength={200}
           placeholder="Un pays, une personnalité, une question…" className="min-h-12 flex-1 bg-transparent px-4 font-serif text-xl outline-none" />
         <button className="btn min-h-12" disabled={busy}>{busy ? "Analyse de la demande…" : "Explorer"}</button>
       </div>
-      <fieldset className="mt-3 flex flex-wrap items-center gap-2">
+      <fieldset className="mt-4 flex flex-wrap items-center gap-2">
         <legend className="sr-only">Temps disponible</legend>
-        <span className="text-sm text-muted">J&apos;ai</span>
+        <span className="sr-only">J&apos;ai</span>
         {LEVELS.map((l) => (
-          <label key={l} className={`chip cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-accent ${level === l ? "!border-accent !bg-accent-soft font-semibold text-accent" : ""}`}>
+          <label key={l} className={`chip cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-accent ${level === l ? "!border-gold !bg-gold font-bold !text-night" : ""}`}>
             <input type="radio" name="level" className="sr-only" checked={level === l} onChange={() => setLevel(l)} />
             {l} min · {LEVEL_NAMES[l]}
           </label>
         ))}
       </fieldset>
-      <p role="alert" className="mt-3 text-sm font-medium text-accent empty:hidden">{error}</p>
+      <p role="alert" className="mt-3 rounded-xl bg-surface px-4 py-2 text-sm font-semibold text-accent empty:hidden">{error}</p>
     </form>
   );
 }

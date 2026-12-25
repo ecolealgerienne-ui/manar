@@ -10,7 +10,8 @@ export default async function Explorer({ searchParams }: { searchParams: Promise
   const { q } = await searchParams;
   return (
     <div className="wrap max-w-3xl py-12">
-      <h1 className="text-5xl">Que voulez-vous comprendre ?</h1>
+      <p className="eyebrow">Explorer avec l&apos;IA</p>
+      <h1 className="mt-2 text-5xl sm:text-6xl">Que voulez-vous <em className="text-accent">comprendre</em> ?</h1>
       {!env.aiConfigured && (
         <p className="card mt-6 border-accent p-4 text-sm">La génération de nouvelles fiches est désactivée : la clé <code>ANTHROPIC_API_KEY</code> n&apos;est pas configurée sur ce serveur. Les fiches existantes restent consultables.</p>
       )}

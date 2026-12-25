@@ -20,14 +20,14 @@ export function SheetView({ sheet, sources, related }: { sheet: SheetContent; so
   const used = sources;
   return (
     <article className="prose-sheet">
-      <p className="!mt-0 !text-2xl italic">{sheet.introduction}</p>
+      <p className="lede !mt-0 !text-2xl italic">{sheet.introduction}</p>
 
       {sheet.keyFigures.length > 0 && (
         <dl className="mt-8 grid gap-3 sm:grid-cols-2">
           {sheet.keyFigures.map((f) => (
-            <div key={f.label} className="card p-4">
+            <div key={f.label} className="card border-t-4 border-t-accent p-5">
               <dt className="text-sm text-muted">{f.label}</dt>
-              <dd className="mt-1 font-serif text-2xl">{f.value}<Refs numbers={f.sourceNumbers} /></dd>
+              <dd className="mt-1 font-serif text-4xl italic">{f.value}<Refs numbers={f.sourceNumbers} /></dd>
               {f.asOf && <dd className="mt-1 text-xs text-muted">Référence : {f.asOf}</dd>}
             </div>
           ))}
@@ -35,8 +35,9 @@ export function SheetView({ sheet, sources, related }: { sheet: SheetContent; so
       )}
 
       {sheet.sections.map((s, i) => (
-        <section key={i} className="mt-12">
-          <h2 className="text-3xl">{s.heading}<Badge certainty={s.certainty} /></h2>
+        <section key={i} className="mt-14">
+          <span aria-hidden className="font-serif text-6xl italic leading-none text-accent/35">{String(i + 1).padStart(2, "0")}</span>
+          <h2 className="mt-1 text-4xl">{s.heading}<Badge certainty={s.certainty} /></h2>
           {s.paragraphs.map((p, j) => <p key={j}>{p}{j === s.paragraphs.length - 1 && <Refs numbers={s.sourceNumbers} />}</p>)}
           {s.bullets.length > 0 && <ul>{s.bullets.map((b, j) => <li key={j}>{b}</li>)}</ul>}
           {!s.paragraphs.length && <Refs numbers={s.sourceNumbers} />}
@@ -100,9 +101,9 @@ export function SheetView({ sheet, sources, related }: { sheet: SheetContent; so
       )}
 
       {sheet.keyPoints.length > 0 && (
-        <section className="mt-12 rounded-xl bg-accent px-6 py-7 text-accent-ink">
+        <section className="starfield mt-14 rounded-3xl px-7 py-8 text-cream">
           <h2 className="text-3xl">Ce qu&apos;il faut retenir</h2>
-          <ul className="marker:!text-accent-ink">{sheet.keyPoints.map((p, i) => <li key={i}>{p}</li>)}</ul>
+          <ul className="marker:!text-gold">{sheet.keyPoints.map((p, i) => <li key={i}>{p}</li>)}</ul>
         </section>
       )}
 

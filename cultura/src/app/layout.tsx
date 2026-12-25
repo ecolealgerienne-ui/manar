@@ -21,15 +21,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="flex min-h-screen flex-col">
         <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:bg-surface focus:p-3">Aller au contenu</a>
-        <header className="border-b border-line">
+        <header className="border-b border-line bg-paper">
           <div className="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
-            <Link href="/" className="font-serif text-2xl font-semibold tracking-[0.2em]">CULTURA</Link>
+            <Link href="/" className="flex items-center gap-2 font-serif text-2xl font-semibold tracking-[0.18em]"><span aria-hidden className="grid size-9 place-items-center rounded-full bg-accent text-lg italic text-accent-ink">C</span>CULTURA</Link>
             <Nav signedIn={Boolean(user)} />
             <ThemeToggle />
           </div>
         </header>
         <main id="contenu" className="flex-1 pb-20">{children}</main>
-        <footer className="border-t border-line py-8 text-sm text-muted">
+        <footer className="starfield py-10 text-sm text-cream/75">
           <div className="wrap">Les fiches sont rédigées par une intelligence artificielle à partir des sources citées. Elles peuvent contenir des erreurs : vérifiez les points importants à la source.</div>
         </footer>
       </body>
