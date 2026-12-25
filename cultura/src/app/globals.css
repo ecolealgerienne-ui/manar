@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/newsreader/wght-italic.css";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --paper: #f8f5ef;
+  --surface: #fffdf9;
+  --ink: #1d1c1a;
+  --muted: #625e57;
+  --line: #e3ddd1;
+  --accent: #6e1f30;
+  --accent-ink: #fdf8f3;
+  --accent-soft: #f2e7e5;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --paper: #121419;
+  --surface: #1a1d24;
+  --ink: #ece8e0;
+  --muted: #a7a298;
+  --line: #2e323b;
+  --accent: #d99aa4;
+  --accent-ink: #1b1013;
+  --accent-soft: #2b2028;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --font-serif: "Newsreader Variable", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+}
+
+body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@utility card { @apply rounded-xl border border-line bg-surface; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.18em] text-accent; }
+
+  .card-link { @apply card block p-5 transition hover:-translate-y-0.5 hover:border-accent; }
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink transition hover:opacity-90 disabled:cursor-wait disabled:opacity-60; }
+  .btn-ghost { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-line px-5 text-sm font-medium transition hover:border-accent disabled:opacity-60; }
+  .chip { @apply inline-flex items-center rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm transition hover:border-accent; }
+  .field { @apply min-h-11 w-full rounded-lg border border-line bg-surface px-3.5 text-base; }
+  .prose-sheet p { @apply mt-4 font-serif text-[1.15rem] leading-[1.75]; }
+  .prose-sheet ul { @apply mt-4 list-disc space-y-2 pl-5 marker:text-accent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

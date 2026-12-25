@@ -1,0 +1,208 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TopicKind {
+  PERSON
+  EVENT
+  PLACE
+  COUNTRY
+  CONCEPT
+  SCIENCE
+  WORK
+  ORGANIZATION
+  OTHER
+}
+
+enum Sensitivity {
+  NONE
+  MEDICINE
+  LAW
+  FINANCE
+}
+
+enum ResearchDepth {
+  STANDARD
+  DEEP
+}
+
+enum JobStatus {
+  RUNNING
+  DONE
+  FAILED
+}
+
+enum ProgressStatus {
+  VIEWED
+  READ
+  LEARNED
+}
+
+model User {
+  id           String          @id @default(cuid())
+  email        String          @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime        @default(now())
+  sessions     Session[]
+  saved        SavedTopic[]
+  progress     TopicProgress[]
+  searches     SearchHistory[]
+}
+
+model Session {
+  id        String   @id // SHA-256 du jeton ; le jeton n'est jamais stocké
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Category {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  name        String
+  description String     @default("")
+  position    Int        @default(0)
+  parentId    String?
+  parent      Category?  @relation("tree", fields: [parentId], references: [id], onDelete: Cascade)
+  children    Category[] @relation("tree")
+  topics      Topic[]
+}
+
+model Topic {
+  id          String          @id @default(cuid())
+  slug        String          @unique
+  title       String
+  kind        TopicKind       @default(OTHER)
+  sensitivity Sensitivity     @default(NONE)
+  summary     String          @default("")
+  categoryId  String?
+  category    Category?       @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  viewCount   Int             @default(0)
+  createdAt   DateTime        @default(now())
+  aliases     TopicAlias[]
+  sources     Source[]
+  research    Research[]
+  sheets      Sheet[]
+  jobs        GenerationJob[]
+  saved       SavedTopic[]
+  progress    TopicProgress[]
+  searches    SearchHistory[]
+
+  @@index([categoryId])
+  @@index([viewCount])
+}
+
+// Formulations déjà comprises : évite de rappeler l'IA et de créer des doublons.
+model TopicAlias {
+  key     String @id
+  topicId String
+  topic   Topic  @relation(fields: [topicId], references: [id], onDelete: Cascade)
+}
+
+// Sources réellement renvoyées par les outils de recherche (jamais par le texte du modèle).
+model Source {
+  id         String   @id @default(cuid())
+  topicId    String
+  topic      Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  number     Int
+  url        String
+  title      String
+  publisher  String
+  pageAge    String?
+  accessedAt DateTime @default(now())
+
+  @@unique([topicId, url])
+  @@unique([topicId, number])
+}
+
+model Research {
+  id        String        @id @default(cuid())
+  topicId   String
+  topic     Topic         @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  depth     ResearchDepth
+  notes     String
+  createdAt DateTime      @default(now())
+
+  @@unique([topicId, depth])
+}
+
+model Sheet {
+  id             String   @id @default(cuid())
+  topicId        String
+  topic          Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  level          Int // 2, 10 ou 30 minutes
+  content        Json
+  readingMinutes Int
+  model          String
+  generatedAt    DateTime @default(now())
+
+  @@unique([topicId, level])
+}
+
+model GenerationJob {
+  id          String    @id @default(cuid())
+  topicId     String
+  topic       Topic     @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  level       Int
+  status      JobStatus @default(RUNNING)
+  step        String    @default("")
+  error       String?
+  // "topicId" tant que la tâche tourne : une seule génération à la fois par sujet.
+  lockKey     String?   @unique
+  heartbeatAt DateTime  @default(now())
+  createdAt   DateTime  @default(now())
+
+  @@index([topicId, level])
+}
+
+model SavedTopic {
+  userId    String
+  topicId   String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic     Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, topicId])
+}
+
+model TopicProgress {
+  userId       String
+  topicId      String
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic        Topic          @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  status       ProgressStatus @default(VIEWED)
+  lastLevel    Int            @default(2)
+  lastViewedAt DateTime       @default(now())
+
+  @@id([userId, topicId])
+}
+
+model SearchHistory {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topicId   String
+  topic     Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  query     String
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+// Journal utilisé pour les limites d'usage (quotas IA, essais de connexion).
+model UsageEvent {
+  id        String   @id @default(cuid())
+  bucket    String
+  createdAt DateTime @default(now())
+
+  @@index([bucket, createdAt])
+}

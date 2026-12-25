@@ -21,3 +21,7 @@ Au premier démarrage, les identifiants de démonstration sont affichés (et éc
 
 ## Identité
 Nom : **Manou**. Direction artistique v3 (maison de beauté) : ivoire et blanc dominants, rouge Adrenaline Rush `#C83D42` en signature, bleu Clear Tides `#A9D5D8` en touches (Beauty Match, filtres sélectionnés, notes), charbon `#292725`. Polices DM Sans + Cormorant Garamond, embarquées en local (`public/fonts`, licence OFL). Les hex sont des approximations à ajuster dans les variables `:root` de `public/css/style.css`. Les visuels produits sont des illustrations générées : remplacez-les par une vraie photographie sous licence.
+
+## Autre projet du dépôt
+
+[CULTURA](cultura/README.md) : plateforme de culture générale (application séparée).
