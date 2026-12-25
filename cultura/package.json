@@ -14,7 +14,8 @@
     "test": "vitest run",
     "test:e2e": "node tests/e2e/run.mjs",
     "db:migrate": "prisma migrate deploy",
-    "db:seed": "tsx prisma/seed.ts"
+    "db:seed": "tsx prisma/seed.ts",
+    "essai": "tsx scripts/essai-reel.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",

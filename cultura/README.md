@@ -28,6 +28,16 @@ Derrière HTTPS, mettre `COOKIE_SECURE=1`. L'image Docker n'a pas encore été c
 - En cas de refus par les filtres de sécurité, l'API reprend automatiquement avec un modèle de repli.
 - Sans clé, le site fonctionne, mais aucune nouvelle fiche n'est créée. Aucun contenu n'est simulé.
 
+## Essai réel (facturé)
+
+Après les étapes de démarrage, avec la clé dans `.env` :
+
+```bash
+npm run essai -- "Marie Curie" 2 10
+```
+
+Le script génère les fiches avec la vraie API, affiche les sources à contrôler et les jetons consommés.
+
 ## Vérifier
 
 ```bash
